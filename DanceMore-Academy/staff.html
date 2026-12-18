@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff | DanceMore Academy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/translations.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/prices.js"></script>
+    <style>
+        .staff-box {
+            max-width: 420px;
+            margin: 8rem auto;
+            background: #111;
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid #222;
+        }
+
+        .staff-box input,
+        .staff-box select {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            background: #0A0A0A;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 8px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-text">
+            <a href="index.html"><img src="images/img1.png" alt="DanceMore Academy" width="125" height="85"></a>
+        </div>
+        <nav>
+            <a href="courses.html">Kurs</a>
+            <a href="companies.html">Bedrift</a>
+            <a href="contact.html">Kontakt</a>
+            <a href="staff.html" class="btn-enroll">Staff</a>
+        </nav>
+    </header>
+
+    <div class="staff-box" id="codeBox">
+        <h2 style="font-size:1.8rem; margin-bottom:1rem;">Staff tilgang</h2>
+        <p style="color:var(--muted); margin-bottom:1.5rem;">Skriv inn kode fra eier for å opprette bruker.</p>
+        <input type="password" id="ownerCode" placeholder="Kode">
+        <button class="btn-primary" style="width:100%;" onclick="checkCode()">Fortsett</button>
+    </div>
+
+    <div class="staff-box hidden" id="registerBox">
+        <h2 style="font-size:1.8rem; margin-bottom:1rem;">Opprett bruker</h2>
+        <input type="text" id="username" placeholder="Brukernavn">
+        <input type="password" id="password" placeholder="Passord">
+        <button class="btn-primary" style="width:100%;" onclick="createUser()">Opprett</button>
+    </div>
+
+    <div class="staff-box hidden" id="loginBox">
+        <h2 style="font-size:1.8rem; margin-bottom:1rem;">Logg inn</h2>
+        <input type="text" id="loginUser" placeholder="Brukernavn">
+        <input type="password" id="loginPass" placeholder="Passord">
+        <button class="btn-primary" style="width:100%;" onclick="login()">Logg inn</button>
+    </div>
+
+    <div class="staff-box hidden" id="dashboard" style="max-width:800px;">
+        <button onclick="logout()"
+            style="float:right; background:transparent; border:1px solid var(--rose); color:var(--rose); padding:0.4rem 0.8rem; border-radius:6px; cursor:pointer;">Logg
+            ut</button>
+        <h2 style="font-size:1.8rem; margin-bottom:1rem;">Registrer elev</h2>
+
+        <div class="schedule staff-schedule" id="courseSelector">
+            <div class="schedule-header">
+                <div>Kurs</div>
+                <div>Nivå</div>
+                <div>Periode</div>
+                <div></div>
+            </div>
+
+            <div class="schedule-row salsa" data-course="Salsa Nybegynner – 6 uker fra 8. september">
+                <div class="cat-salsa">Salsa</div>
+                <div>Nybegynner</div>
+                <div>Fra 8. sept</div>
+                <div></div>
+            </div>
+            <div class="schedule-row salsa" data-course="Salsa Improver – 6 uker fra 8. september">
+                <div class="cat-salsa">Salsa</div>
+                <div>Improver</div>
+                <div>Fra 8. sept</div>
+                <div></div>
+            </div>
+            <div class="schedule-row salsa" data-course="Salsa Intermediate – 6 uker fra 8. september">
+                <div class="cat-salsa">Salsa</div>
+                <div>Intermediate</div>
+                <div>Fra 8. sept</div>
+                <div></div>
+            </div>
+            <div class="schedule-row salsa" data-course="Salsa Advanced – 6 uker fra 8. september">
+                <div class="cat-salsa">Salsa</div>
+                <div>Advanced</div>
+                <div>Fra 8. sept</div>
+                <div></div>
+            </div>
+
+            <div class="schedule-row bachata" data-course="Bachata Nybegynner – 6 uker fra 8. september">
+                <div class="cat-bachata">Bachata</div>
+                <div>Nybegynner</div>
+                <div>Fra 8. sept</div>
+                <div></div>
+            </div>
+            <div class="schedule-row bachata" data-course="Bachata Improver – 6 uker fra 8. september">
+                <div class="cat-bachata">Bachata</div>
+                <div>Improver</div>
+                <div>Fra 8. sept</div>
+                <div></div>
+            </div>
+            <div class="schedule-row bachata" data-course="Bachata Intermediate – 6 uker fra 8. september">
+                <div class="cat-bachata">Bachata</div>
+                <div>Intermediate</div>
+                <div>Fra 8. sept</div>
+                <div></div>
+            </div>
+            <div class="schedule-row bachata" data-course="Bachata Advanced – 6 uker fra 8. september">
+                <div class="cat-bachata">Bachata</div>
+                <div>Advanced</div>
+                <div>Fra 8. sept</div>
+                <div></div>
+            </div>
+
+            <div class="schedule-row mambo" data-course="Mambo / On2 – 6 uker fra 8. september">
+                <div class="cat-mambo">Mambo / On2</div>
+                <div>Alle nivåer</div>
+                <div>Fra 8. sept</div>
+                <div></div>
+            </div>
+
+            <div class="schedule-row" data-course="Klippekort 7 klipp – gyldig til 22. februar"
+                style="border-left-color:#E5D08A;">
+                <div style="color:#E5D08A; font-weight:600;">Klippekort</div>
+                <div>7 klipp</div>
+                <div>Til 22. feb</div>
+                <div></div>
+            </div>
+        </div>
+
+
+        <input type="text" id="studentContact" placeholder="E-post eller telefon" style="margin-top:1.5rem;">
+        <button class="btn-primary" style="width:100%;" onclick="registerStudent()">Generer lenke</button>
+        <div id="result" style="margin-top:1.5rem; color:var(--gold-light); line-height:1.6;"></div>
+    </div>
+    <script src="js/staff.js"></script>
+</body>
+
+</html>

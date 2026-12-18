@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DanceMore Academy</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/translations.js"></script>
+    <script src="js/script.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-text">
+            <a href="index.html"><img src="images/img1.png" alt="DanceMore Academy" width="125" height="85"></a>
+        </div>
+
+        <nav>
+            <a href="courses.html">Kurs</a>
+            <a href="companies.html">Bedrift</a>
+            <a href="contact.html">Kontakt</a>
+            <div class="dropdown">
+                <a href="#" class="dropbtn">Mer ▾</a>
+                <div class="dropdown-content">
+                    <a href="about.html">Om oss</a>
+                    <a href="index.html#instructors">Instruktører</a>
+                    <a href="events.html">Arrangementer</a>
+                </div>
+            </div>
+            <a href="staff.html" class="btn-enroll">Staff</a>
+            <div class="lang-switch">
+                <button class="active" onclick="setLang('no')">NO</button>
+                <button onclick="setLang('en')">EN</button>
+                <button onclick="setLang('es')">ES</button>
+                <button onclick="setLang('pl')">PL</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="carousel">
+            <img class="active"
+                src="https://img.magnific.com/free-photo/young-beautiful-couple-dancing-with-passion_158595-4690.jpg?semt=ais_hybrid&w=1200&q=80"
+                alt="Salsa">
+            <img src="https://img.magnific.com/free-photo/young-beautiful-couple-dancing-with-passion_158595-4683.jpg?semt=ais_hybrid&w=1200&q=80"
+                alt="Salsa">
+            <img src="https://img.magnific.com/premium-photo/elegant-passionate-tango-dancers-pose_53876-1119125.jpg?semt=ais_hybrid&w=1200&q=80"
+                alt="Salsa">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="eyebrow">Beveg deg. Koble deg. Uttrykk deg.</div>
+            <h1>
+                <span class="gold">DANS MER.</span><br>
+                <span class="rose">LEV MER.</span>
+            </h1>
+            <p>Hev din lidenskap med salsa på verdensklassenivå for kropp, sinn og sjel.</p>
+            <div class="hero-buttons">
+                <a href="#classes" class="btn-primary">SE KURS →</a>
+                <a href="contact.html" class="btn-secondary">Privat time</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="classes">
+        <h2>Våre kurs</h2>
+        <p class="subtitle">6-ukers kurs for voksne. Alle nivåer.</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Salsa</h3>
+                <p>6-ukers kurs for voksne.</p>
+                <div class="price">Fra 1.990 kr</div>
+                <a href="courses.html" class="btn-primary">Meld deg på</a>
+            </div>
+            <div class="card">
+                <h3>Bachata</h3>
+                <p>6-ukers kurs for voksne.</p>
+                <div class="price">Fra 2.190 kr</div>
+                <a href="courses.html" class="btn-primary">Meld deg på</a>
+            </div>
+            <div class="card">
+                <h3>Mambo</h3>
+                <p>6-ukers kurs for voksne.</p>
+                <div class="price">Fra 2.290 kr</div>
+                <a href="courses.html" class="btn-primary">Meld deg på</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="events" style="background: #111;">
+        <h2>Bedriftstilbud</h2>
+        <p class="subtitle">Spice up your after work.</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Dance Experience</h3>
+                <p>Skreddersydd for teambuilding. Min. 3 timer.</p>
+                <div class="price">Fra 3.500 kr / time</div>
+                <a href="companies.html" class="btn-primary">Se mer</a>
+            </div>
+            <div class="card">
+                <h3>Dance & Show Combo</h3>
+                <p>Klasse + profesjonell performance.</p>
+                <div class="price">Fra 9.990 kr</div>
+                <a href="companies.html" class="btn-primary">Se mer</a>
+            </div>
+            <div class="card">
+                <h3>5-Week Course</h3>
+                <p>5 uker med 2 instruktører.</p>
+                <div class="price">Fra 19.990 kr</div>
+                <a href="companies.html" class="btn-primary">Se mer</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="instructors" style="padding-top: 6rem;">
+        <h2>Instruktører</h2>
+        <p class="subtitle">Profesjonelle instruktører</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Jazzy Ruiz</h3>
+                <p>World Salsa Champion 2023 • 8 ganger norsk mester. Lead instructor.</p>
+            </div>
+            <div class="card">
+                <h3>Team DanceMore</h3>
+                <p>Profesjonelle instruktører og dansere med erfaring fra TV og internasjonale konkurranser.</p>
+            </div>
+        </div>
+    </section>
+
+
+
+    <footer id="contact">
+        <p style="margin-bottom:1rem;">DanceMore Academy • Oslo</p>
+        <p>E-post: <a href="mailto:info@dancemore.dance">info@dancemore.dance</a> • Tlf: +47 995 43 699</p>
+        <p style="margin-top:1.5rem; font-size:0.85rem;">© 2026 DanceMore Academy • Dance More. Live More.</p>
+        <div><img src="images/img1.png" alt="logo" width="100"></div>
+    </footer>
+
+</body>
+
+</html>

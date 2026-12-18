@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Din bekreftelse | DanceMore Academy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        .ticket {
+            max-width: 500px;
+            margin: 6rem auto;
+            background: #111;
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            border: 1px solid #222;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+
+        .status.active {
+            background: #1a3a1a;
+            color: #7dcea0;
+        }
+
+        .status.expired {
+            background: #3a1a1a;
+            color: #e74c3c;
+        }
+
+        .btn-klipp {
+            background: var(--gold);
+            color: #111;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ticket">
+        <img src="images/img1.png" alt="DanceMore Academy" width="120" style="margin-bottom:1rem;">
+        <h2 style="font-size:1.8rem; margin-bottom:0.5rem;">DanceMore Academy</h2>
+        <p style="color:var(--muted); margin-bottom:1.5rem;">Takk for at du valgte oss</p>
+
+        <div class="status active" id="status">Aktiv</div>
+
+        <div id="details" style="text-align:left; margin-top:1.5rem; color:var(--cream); line-height:1.7;"></div>
+
+        <div id="klippSection" style="display:none; margin-top:1.5rem;">
+            <p>Klippekort: <strong id="klippLeft">7</strong></p>
+            <button class="btn-klipp" onclick="useKlipp()">Bruk klipp</button>
+        </div>
+
+        <p style="margin-top:2rem; font-size:0.85rem; color:var(--muted);">Vis denne siden i resepsjonen</p>
+
+        <button onclick="downloadTicket()" class="btn-primary" style="margin-top:1.5rem; width:100%;">Last ned
+            ticket</button>
+        <p style="margin-top:1rem; font-size:0.8rem; color:var(--muted);">
+            Tips: Lagre denne siden i bokmerker eller legg den til på startskjermen for rask tilgang.
+        </p>
+    </div>
+
+    <script src="js/prices.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get("code");
+        let data = JSON.parse(localStorage.getItem("ticket_" + code));
+
+        if (data) {
+            const isKlipp = data.courses.some(c => c.includes("Klippekort"));
+            const hasCourses = data.courses.some(c => !c.includes("Klippekort"));
+
+            document.getElementById("details").innerHTML = `
+      <strong>Kurs:</strong><br>
+      ${data.courses.map(c => "• " + c).join("<br>")}<br><br>
+      <strong>Betalt:</strong> ${data.price} kr<br>
+      <strong>Dato:</strong> ${data.date}<br>
+      <strong>Kode:</strong> ${data.code}
+    `;
+
+            // Estado general solo para cursos normales
+            if (hasCourses) {
+                const courseEnd = new Date(courseEndDate);
+                const today = new Date();
+                if (today > courseEnd) {
+                    document.getElementById("status").textContent = "Utløpt";
+                    document.getElementById("status").className = "status expired";
+                } else {
+                    document.getElementById("status").textContent = "Aktiv";
+                    document.getElementById("status").className = "status active";
+                }
+            } else {
+                document.getElementById("status").style.display = "none";
+            }
+            if (isKlipp) {
+                if (data.klippLeft === undefined) data.klippLeft = 7;
+                document.getElementById("klippSection").style.display = "block";
+                updateKlippStatus();
+            }
+        } else {
+            document.getElementById("details").innerHTML = "Ingen informasjon funnet.";
+        }
+
+        function useKlipp() {
+            if (data.klippLeft > 0) {
+                data.klippLeft--;
+                localStorage.setItem("ticket_" + code, JSON.stringify(data));
+                updateKlippStatus();
+            }
+        }
+
+        function updateKlippStatus() {
+            const klippText = document.getElementById("klippLeft");
+            const left = data.klippLeft;
+
+            if (left <= 0) {
+                klippText.style.color = "#e74c3c";
+                klippText.textContent = "0 klipp igjen";
+            } else if (left <= 2) {
+                klippText.style.color = "#f39c12";
+                klippText.textContent = left + " klipp igjen";
+            } else {
+                klippText.style.color = "#7dcea0";
+                klippText.textContent = left + " klipp igjen";
+            }
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert("Lenke kopiert!");
+            });
+        }
+
+        function downloadTicket() {
+            const ticket = document.querySelector(".ticket");
+            html2canvas(ticket).then(canvas => {
+                const link = document.createElement("a");
+                link.download = "DanceMore-Ticket.png";
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+    </script>
+
+</body>
+
+</html>

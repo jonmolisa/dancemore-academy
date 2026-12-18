@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurs | DanceMore Academy</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/translations.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/prices.js"></script>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo-text">
+      <a href="index.html"><img src="images/img1.png" alt="DanceMore Academy" width="125" height="85"></a>
+    </div>
+    <nav>
+      <a href="courses.html">Kurs</a>
+      <a href="companies.html">Bedrift</a>
+      <a href="contact.html">Kontakt</a>
+      <div class="dropdown">
+        <a href="#" class="dropbtn">Mer ▾</a>
+        <div class="dropdown-content">
+          <a href="about.html">Om oss</a>
+          <a href="index.html#instructors">Instruktører</a>
+          <a href="events.html">Arrangementer</a>
+        </div>
+      </div>
+      <a href="staff.html" class="btn-enroll">Staff</a>
+      <div class="lang-switch">
+        <button class="active" onclick="setLang('no')">NO</button>
+        <button onclick="setLang('en')">EN</button>
+        <button onclick="setLang('es')">ES</button>
+        <button onclick="setLang('pl')">PL</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Kursplan tabla -->
+   
+  <div class="schedule">
+    <p class="open-week" style="text-align:center; color:var(--rose); margin-bottom:2rem;"></p>
+    <div class="schedule-header">
+      <div>Kurs</div>
+      <div>Nivå</div>
+      <div>Dag / Tid</div>
+      <div>Sted</div>
+    </div>
+
+    <div class="schedule-row salsa">
+      <div class="cat-salsa">Salsa</div>
+      <div>Nybegynner</div>
+      <div>Mandag 18:00</div>
+      <div>Studio Oslo</div>
+    </div>
+    <div class="schedule-row salsa">
+      <div class="cat-salsa">Salsa</div>
+      <div>Improver</div>
+      <div>Tirsdag 19:00</div>
+      <div>Studio Oslo</div>
+    </div>
+    <div class="schedule-row salsa">
+      <div class="cat-salsa">Salsa</div>
+      <div>Intermediate</div>
+      <div>Onsdag 18:30</div>
+      <div>Studio Oslo</div>
+    </div>
+    <div class="schedule-row salsa">
+      <div class="cat-salsa">Salsa</div>
+      <div>Advanced</div>
+      <div>Torsdag 19:00</div>
+      <div>Studio Oslo</div>
+    </div>
+
+    <div class="schedule-row bachata">
+      <div class="cat-bachata">Bachata</div>
+      <div>Nybegynner</div>
+      <div>Mandag 19:15</div>
+      <div>Studio Oslo</div>
+    </div>
+    <div class="schedule-row bachata">
+      <div class="cat-bachata">Bachata</div>
+      <div>Improver</div>
+      <div>Tirsdag 18:00</div>
+      <div>Studio Oslo</div>
+    </div>
+    <div class="schedule-row bachata">
+      <div class="cat-bachata">Bachata</div>
+      <div>Intermediate</div>
+      <div>Onsdag 19:30</div>
+      <div>Studio Oslo</div>
+    </div>
+    <div class="schedule-row bachata">
+      <div class="cat-bachata">Bachata</div>
+      <div>Advanced</div>
+      <div>Torsdag 18:00</div>
+      <div>Studio Oslo</div>
+    </div>
+
+    <div class="schedule-row mambo">
+      <div class="cat-mambo">Mambo / On2</div>
+      <div>Alle nivåer</div>
+      <div>Fredag 18:30</div>
+      <div>Studio Oslo</div>
+    </div>
+  </div>
+
+  <div style="max-width:800px; margin:0 auto;">
+    <h3 style="color:var(--gold-light); margin-bottom:1rem;">Påmelding</h3>
+    <p>All påmelding skjer i resepsjonen under kurstid. Vi har ingen online påmelding. Resepsjonen åpner 10 minutter før
+      timen starter.</p>
+
+    <h3 style="color:var(--gold-light); margin:2rem 0 1rem;">Priser (6 uker)</h3>
+    <p>1 kurs: 1.990 kr<br>2 kurs: 3.490 kr<br>3 kurs: 4.690 kr<br>Klippekort (7 klipp): 1.890 kr<br>Drop-in: 290 kr</p>
+
+    <h3 style="color:var(--gold-light); margin:2rem 0 1rem;">Open Week</h3>
+    <p>Open Week 12–15 januar. Vipps 250 kr til 99543699 og vis kvittering. Prøv så mange timer du vil. Beløpet trekkes
+      fra hvis du melder deg på fullt kurs.</p>
+
+    <h3 style="color:var(--gold-light); margin:2rem 0 1rem;">Kurskort og Klippekort</h3>
+    <p><strong>Kurskort:</strong> Du melder deg på spesifikke timer for hele perioden.<br>
+      <strong>Klippekort:</strong> 7 klipp du kan bruke når du vil i løpet av kurset (du må ha nivået til timen).
+    </p>
+
+    <h3 style="color:var(--gold-light); margin:2rem 0 1rem;">Nivåer</h3>
+    <p>Nybegynner → Improver → Intermediate → Advanced. Hvis du er usikker, spør instruktørene eller prøv i Open Week.
+    </p>
+  </div>
+
+  <div style="text-align:center; margin-top:3rem;">
+    <a href="contact.html" class="btn-primary" style="padding:1rem 2.5rem;">Kontakt oss</a>
+  </div>
+  </section>
+
+
+
+  <footer>
+    <p style="margin-bottom:1rem;">DanceMore Academy • Oslo</p>
+    <p>E-post: <a href="mailto:info@dancemore.dance">info@dancemore.dance</a> • Tlf: +47 995 43 699</p>
+    <p style="margin-top:1.5rem; font-size:0.85rem;">© 2026 DanceMore Academy • Dance More. Live More.</p>
+    <div><img src="images/img1.png" alt="logo" width="100"></div>
+  </footer>
+
+  <script src="js/prices.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const sub = document.querySelector(".subtitle");
+    if (sub && typeof coursePeriod !== "undefined") {
+      sub.textContent = `6-ukers kurs • ${coursePeriod.start} – ${coursePeriod.end}`;
+    }
+    const openWeek = document.querySelector(".open-week");
+    if (openWeek && coursePeriod.openWeek) {
+      openWeek.textContent = `OPEN WEEK: ${coursePeriod.openWeek}`;
+    }
+  });
+</script>
+
+</body>
+
+</html>
