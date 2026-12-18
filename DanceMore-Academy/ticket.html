@@ -68,14 +68,18 @@
 
         <p style="margin-top:2rem; font-size:0.85rem; color:var(--muted);">Vis denne siden i resepsjonen</p>
 
-        <button onclick="downloadTicket()" class="btn-primary" style="margin-top:1.5rem; width:100%;">Last ned
-            ticket</button>
+        <div id="downloadSection">
+            <button onclick="downloadTicket()" class="btn-primary" style="margin-top:1.5rem; width:100%;">Last ned
+                ticket</button>
+        </div>
         <p style="margin-top:1rem; font-size:0.8rem; color:var(--muted);">
             Tips: Lagre denne siden i bokmerker eller legg den til på startskjermen for rask tilgang.
         </p>
     </div>
 
     <script src="js/prices.js"></script>
+
+
     <script>
         const params = new URLSearchParams(window.location.search);
         const code = params.get("code");
@@ -87,7 +91,14 @@
 
             document.getElementById("details").innerHTML = `
       <strong>Kurs:</strong><br>
-      ${data.courses.map(c => "• " + c).join("<br>")}<br><br>
+      ${data.courses.map(c => {
+                let color = "#F5F0EB";
+                if (c.includes("Salsa")) color = "#E8A0B0";
+                if (c.includes("Bachata")) color = "#D4AF37";
+                if (c.includes("Mambo")) color = "#C9A0A8";
+                if (c.includes("Klippekort")) color = "#E5D08A";
+                return `<span style="color:${color}">• ${c}</span>`;
+            }).join("<br>")}
       <strong>Betalt:</strong> ${data.price} kr<br>
       <strong>Dato:</strong> ${data.date}<br>
       <strong>Kode:</strong> ${data.code}
@@ -110,7 +121,15 @@
             if (isKlipp) {
                 if (data.klippLeft === undefined) data.klippLeft = 7;
                 document.getElementById("klippSection").style.display = "block";
+                document.getElementById("downloadSection").style.display = "none";
                 updateKlippStatus();
+
+                const aviso = document.createElement("p");
+                aviso.style.marginTop = "1rem";
+                aviso.style.fontSize = "0.85rem";
+                aviso.style.color = "var(--muted)";
+                aviso.textContent = "For å bruke klipp, åpne lenken (ikke bildet).";
+                document.getElementById("klippSection").after(aviso);
             }
         } else {
             document.getElementById("details").innerHTML = "Ingen informasjon funnet.";
