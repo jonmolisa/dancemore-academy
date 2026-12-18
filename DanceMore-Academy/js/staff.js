@@ -19,6 +19,13 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("loginBox").classList.remove("hidden");
   }
   // Si no existe usuario, mostrar el código (para crear el primero)
+
+  // Selección de cursos
+  document.querySelectorAll("#courseSelector .schedule-row").forEach(row => {
+    row.addEventListener("click", () => {
+      row.classList.toggle("selected");
+    });
+  });
 });
 
 function checkCode() {
