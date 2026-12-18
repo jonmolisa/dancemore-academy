@@ -68,12 +68,9 @@
 
         <p style="margin-top:2rem; font-size:0.85rem; color:var(--muted);">Vis denne siden i resepsjonen</p>
 
-        <div id="downloadSection">
-            <button onclick="downloadTicket()" class="btn-primary" style="margin-top:1.5rem; width:100%;">Last ned
-                ticket</button>
-        </div>
-        <p style="margin-top:1rem; font-size:0.8rem; color:var(--muted);">
-            Tips: Lagre denne siden i bokmerker eller legg den til på startskjermen for rask tilgang.
+
+        <p style="margin-top:1.5rem; font-size:0.8rem; color:var(--muted);">
+            Vis denne lenken i resepsjonen. Du kan ta et skjermbilde hvis du vil lagre den.
         </p>
     </div>
 
@@ -165,15 +162,7 @@
             });
         }
 
-        function downloadTicket() {
-            const ticket = document.querySelector(".ticket");
-            html2canvas(ticket).then(canvas => {
-                const link = document.createElement("a");
-                link.download = "DanceMore-Ticket.png";
-                link.href = canvas.toDataURL();
-                link.click();
-            });
-        }
+
     </script>
 
 </body>
