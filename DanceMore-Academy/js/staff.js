@@ -20,9 +20,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   // Si no existe usuario, mostrar el código (para crear el primero)
 
-  // Selección de cursos
+  // Selección de cursos (mejor para móvil)
   document.querySelectorAll("#courseSelector .schedule-row").forEach(row => {
-    row.addEventListener("click", () => {
+    row.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
       row.classList.toggle("selected");
     });
   });
