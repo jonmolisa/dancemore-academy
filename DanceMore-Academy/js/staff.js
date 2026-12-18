@@ -2,28 +2,23 @@ const OWNER_CODE = "jazdance";
 
 // Al cargar la página
 document.addEventListener("DOMContentLoaded", () => {
-  // Si ya existe usuario, saltar directamente al login
-  if (localStorage.getItem("staffUser")) {
-    document.getElementById("codeBox").classList.add("hidden");
-    document.getElementById("registerBox").classList.add("hidden");
-    document.getElementById("loginBox").classList.remove("hidden");
-  }
-
-  // Si ya está logueado, ir directo al dashboard
+  // Si ya está logueado en este dispositivo
   if (localStorage.getItem("staffLoggedIn") === "true") {
     document.getElementById("codeBox").classList.add("hidden");
     document.getElementById("registerBox").classList.add("hidden");
     document.getElementById("loginBox").classList.add("hidden");
     document.getElementById("dashboard").classList.remove("hidden");
     updateCounter();
+    return;
   }
 
-  // Selección de cursos
-  document.querySelectorAll("#courseSelector .schedule-row").forEach(row => {
-    row.addEventListener("click", () => {
-      row.classList.toggle("selected");
-    });
-  });
+  // Si ya existe usuario en este dispositivo, ir al login
+  if (localStorage.getItem("staffUser")) {
+    document.getElementById("codeBox").classList.add("hidden");
+    document.getElementById("registerBox").classList.add("hidden");
+    document.getElementById("loginBox").classList.remove("hidden");
+  }
+  // Si no existe usuario, mostrar el código (para crear el primero)
 });
 
 function checkCode() {
