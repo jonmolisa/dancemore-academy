@@ -197,7 +197,21 @@ h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; text-align: cent
   footer { padding: 3rem 5%; }
 }
 
-
+/* =====================
+   MEJORAS MÓVIL
+   ===================== */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2.4rem; }
+  .hero p { font-size: 0.95rem; }
+  .btn-primary, .btn-secondary { padding: 0.8rem 1.4rem; font-size: 0.85rem; }
+  h2 { font-size: 2rem; }
+  .card { padding: 1.4rem; }
+  .schedule { padding: 0.6rem; }
+  .schedule-header, .schedule-row { padding: 0.6rem 0.5rem; font-size: 0.8rem; }
+  .ticket { padding: 1.5rem 1rem; margin: 2rem 0.8rem; }
+  footer { padding: 2.5rem 1rem; }
+  nav a { font-size: 0.75rem; }
+}
 /* =====================
    FOOTER
    ===================== */
