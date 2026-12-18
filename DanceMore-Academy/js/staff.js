@@ -18,15 +18,14 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("registerBox").classList.add("hidden");
     document.getElementById("loginBox").classList.remove("hidden");
   }
-  // Si no existe usuario, mostrar el código (para crear el primero)
+});
 
-  // Selección de cursos (mejor para móvil)
-  document.querySelectorAll("#courseSelector .schedule-row").forEach(row => {
-    row.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      row.classList.toggle("selected");
-    });
-  });
+// Selección de cursos (funciona en ordenador y móvil)
+document.addEventListener("click", (e) => {
+  const row = e.target.closest("#courseSelector .schedule-row");
+  if (row) {
+    row.classList.toggle("selected");
+  }
 });
 
 function checkCode() {
@@ -86,7 +85,7 @@ function registerStudent() {
     }
   });
 
-   const today = new Date().toLocaleDateString('no-NO');
+  const today = new Date().toLocaleDateString('no-NO');
   const currentStaff = localStorage.getItem("staffUser") || "ukjent";
   let count = parseInt(localStorage.getItem("registrations_" + currentStaff)) || 0;
   count++;
@@ -104,7 +103,7 @@ function registerStudent() {
     const linkCourses = window.location.origin + "/ticket.html?code=" + codeCourses;
     const ticketCourses = {
       courses: normalCourses,
-      price: totalPrice, // o calcular solo la parte de cursos si quieres
+      price: totalPrice,
       date: today,
       code: codeCourses
     };
@@ -131,7 +130,7 @@ function registerStudent() {
 
   document.getElementById("result").innerHTML = resultHTML;
 
-  // Botón para registrar otro (igual que antes)
+  // Botón para registrar otro
   if (!document.getElementById("newRegistrationBtn")) {
     const btn = document.createElement("button");
     btn.id = "newRegistrationBtn";
